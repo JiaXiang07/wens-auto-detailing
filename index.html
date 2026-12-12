@@ -218,9 +218,8 @@ fieldset{border:0;padding:0;margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .chip{position:relative;display:flex;align-items:center;gap:10px;min-height:46px;padding:0 16px;border:1px solid #3a463a;border-radius:999px;cursor:pointer;font-weight:500}
 .chip input{width:18px;height:18px;min-height:0;accent-color:var(--lime);margin:0}
-.chip input.round{appearance:none;-webkit-appearance:none;width:20px;height:20px;border-radius:50%;border:2px solid #7d877a;background:transparent;display:grid;place-items:center;cursor:pointer}
-.chip input.round:checked{border-color:var(--lime)}
-.chip input.round:checked::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--lime)}
+.chip input{appearance:none;-webkit-appearance:none;width:20px;height:20px;border-radius:50%;border:2px solid #7d877a;background:transparent;display:grid;place-items:center;cursor:pointer}
+.chip input:checked{border-color:var(--lime);background:radial-gradient(circle,var(--lime) 0 4.5px,transparent 5.5px)}
 .chip:has(input:checked){border-color:var(--lime);background:color-mix(in srgb,var(--lime) 14%,transparent)}
 .est{margin:12px 0 0;color:var(--mute)}.est b{color:var(--lime2);font:800 20px Montserrat,Arial,sans-serif;white-space:nowrap}
 .agree{display:flex;gap:12px;align-items:flex-start;font-weight:500;font-size:15px;cursor:pointer}.agree input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px;accent-color:var(--lime)}.agree a{color:var(--lime2)}

@@ -33,6 +33,21 @@ h2{font-size:clamp(30px,4.4vw,46px);font-weight:800}
 .ghost{border-color:var(--line);color:var(--ink);background:transparent}.ghost:hover{border-color:var(--lime)}
 .wa{width:20px;height:20px;flex:none}
 .lede{color:var(--mute);font-size:17px;max-width:62ch;margin:14px 0 0}
+
+/* Neon lettering: lime tube glow on headings, prices and key labels */
+@font-face{font-display:swap}
+h1,h2,h3{color:#f4ffe9;text-shadow:0 0 2px #fff,0 0 6px var(--lime2),0 0 14px var(--lime),0 0 28px var(--lime),0 0 48px color-mix(in srgb,var(--lime) 60%,transparent)}
+h1{animation:flick 6s infinite steps(1)}
+@keyframes flick{0%,100%{opacity:1}92%{opacity:1}93%{opacity:.55}94%{opacity:1}96%{opacity:.7}97%{opacity:1}}
+.brand span,.brand b{text-shadow:0 0 8px var(--lime)}
+.links a:hover{color:#f4ffe9;text-shadow:0 0 6px var(--lime2),0 0 14px var(--lime)}
+.prices dd,.est b,.step b{color:#f4ffe9;text-shadow:0 0 4px var(--lime2),0 0 12px var(--lime)}
+.time b,.facts dd{text-shadow:0 0 6px color-mix(in srgb,var(--lime) 70%,transparent)}
+.tag{box-shadow:0 0 10px var(--lime),0 0 22px color-mix(in srgb,var(--lime) 50%,transparent)}
+.btn.go{box-shadow:0 0 10px var(--lime),0 0 26px color-mix(in srgb,var(--lime) 55%,transparent)}
+.card.top{box-shadow:0 0 0 1px var(--lime),0 0 24px color-mix(in srgb,var(--lime) 30%,transparent)}
+.steps,.step{border-top-color:var(--lime);box-shadow:0 -6px 14px -8px var(--lime)}
+summary::after{text-shadow:0 0 8px var(--lime)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>

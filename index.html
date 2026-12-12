@@ -121,6 +121,16 @@ h2{font-size:clamp(30px,4.4vw,46px);font-weight:800}
 .time{display:flex;gap:8px;align-items:center;margin-top:14px;color:var(--mute);font-size:15px}
 .time b{color:var(--ink)}
 .card .btn{margin-top:18px;width:100%}
+.addon{margin-top:18px;display:grid;grid-template-columns:200px minmax(0,1.4fr) minmax(0,1fr);gap:clamp(18px,3vw,32px);align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,26px)}
+.addart svg{width:100%;height:140px;display:block;border-radius:12px}
+.addon h3{font-size:clamp(22px,2.6vw,26px);font-weight:800}
+.addon p{color:var(--mute);margin:8px 0 12px}
+.addon ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.addon li{display:flex;gap:10px}
+.addon li::before{content:"";flex:none;width:8px;height:8px;margin-top:9px;border-radius:50%;background:var(--lime)}
+.addp{margin:0;border-top:1px solid var(--line)}
+.addp .btn{margin-top:16px;width:100%}
+@media(max-width:900px){.addon{grid-template-columns:minmax(0,1fr)}.addart{display:none}}
 .note{color:var(--mute);font-size:14px;margin-top:18px}
 @media(max-width:900px){.pk{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:440px){.card ul{grid-template-columns:minmax(0,1fr)}}
@@ -157,6 +167,19 @@ h2{font-size:clamp(30px,4.4vw,46px);font-weight:800}
         <a class="btn go" href="#book" data-pick="Package B">Book Package B</a>
       </article>
     </div>
+    <article class="addon">
+      <div class="addart" aria-hidden="true"><svg viewBox="0 0 200 140" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2c4a3a"/><stop offset="1" stop-color="#0b120e"/></linearGradient></defs><rect width="200" height="140" fill="#0d100d"/><path d="M30 120 L55 30 Q60 18 74 18 H150 Q164 18 168 32 L180 120 Z" fill="url(#gl)" stroke="#a6ef4f" stroke-width="2.5"/><path d="M70 34 L52 104" stroke="#f2f5ef" stroke-width="6" stroke-linecap="round" opacity=".18"/><path d="M92 34 L80 80" stroke="#f2f5ef" stroke-width="3" stroke-linecap="round" opacity=".14"/><g fill="#f2f5ef"><ellipse cx="120" cy="60" rx="6" ry="5"/><ellipse cx="140" cy="78" rx="4" ry="3.5"/><ellipse cx="108" cy="90" rx="5" ry="4"/><ellipse cx="150" cy="52" rx="3" ry="2.5"/><ellipse cx="128" cy="100" rx="3.5" ry="3"/></g><path d="M100 128h56" stroke="#7ed321" stroke-width="3" stroke-linecap="round"/></svg></div>
+      <div class="addbody">
+        <div class="head"><h3>Add-on: Full glass restoration</h3><span class="tag q">Windows</span></div>
+        <p>Crystal-clear windows that shed rain. Add it to either package.</p>
+        <ul><li>Full window watermark removal (glass polishing)</li><li>Full window coating, lasts up to 12 months</li></ul>
+      </div>
+      <dl class="prices addp">
+        <div><dt>Compact / sedan</dt><dd>RM150</dd></div>
+        <div><dt>SUV / MPV / 4x4</dt><dd>RM200</dd></div>
+        <a class="btn ghost" href="#book" data-addon="1">Add to my booking</a>
+      </dl>
+    </article>
     <p class="note">Final price may vary based on vehicle size, condition and additional requests.</p>
   </div>
 </section>
@@ -237,6 +260,7 @@ fieldset{border:0;padding:0;margin:0}
           <label class="chip"><input type="radio" name="pkg" value="Package A">Package A · full clean</label>
           <label class="chip"><input type="radio" name="pkg" value="Package B">Package B · polish + ceramic</label>
         </div>
+        <div class="chips" style="margin-top:12px"><label class="chip"><input type="checkbox" id="f-glass">Add full glass restoration</label></div>
         <p class="est" id="f-est">Pick a package to see the estimate.</p>
       </fieldset>
       <div class="row">
@@ -339,15 +363,19 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
     document.querySelectorAll('#f-svc input').forEach(c => { if (c.value === a.dataset.pick) c.checked = true; });
     est();
   }));
+  document.querySelectorAll('[data-addon]').forEach(a => a.addEventListener('click', () => { $('f-glass').checked = true; est(); }));
   const PRICE = { 'Package A': [[150,150],[165,165],[180,180],[195,195]], 'Package B': [[600,600],[700,700],[800,800],[900,900]] };
   const TIME = { 'Package A': '5 hours', 'Package B': '2–3 days' };
   const pick = () => (document.querySelector('#f-svc input:checked') || {}).value;
+  const glass = () => $('f-glass').checked ? (+$('f-size').value >= 2 ? 200 : 150) : 0;
   const range = () => { const p = pick(); if (!p) return ''; const r = PRICE[p][+$('f-size').value]; return r[0] === r[1] ? 'RM' + r[0] : 'RM' + r[0] + ' – RM' + r[1]; };
   function est() {
     const p = pick(), el = $('f-est');
     if (!p) { el.textContent = 'Pick a package to see the estimate.'; return; }
+    const base = PRICE[p][+$('f-size').value][0], g = glass();
     el.innerHTML = 'Estimate: <b></b> · about ' + TIME[p];
-    el.querySelector('b').textContent = range();
+    el.querySelector('b').textContent = 'RM' + (base + g);
+    if (g) el.append(' (' + p + ' RM' + base + ' + glass RM' + g + ')');
   }
   $('bf').addEventListener('change', est);
 
@@ -394,13 +422,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
       'Phone: ' + v('f-phone'),
       'Car: ' + v('f-car') + ' (' + $('f-size').selectedOptions[0].text + ')',
       'Package: ' + svc[0] + ' (est. ' + range() + ')',
+      glass() ? 'Add-on: Full glass restoration (est. RM' + glass() + ')' : null,
+      glass() ? 'Estimated total: RM' + (PRICE[svc[0]][+$('f-size').value][0] + glass()) : null,
       'Date: ' + nice(v('f-date')),
       'Time: ' + v('f-time'),
       v('f-note') ? 'Notes: ' + v('f-note') : '',
       '',
       'I have read and agree to the Terms and Conditions.',
       'Please confirm the price and slot. Thank you!'
-    ].filter((l, i, a) => l !== '' || a[i - 1] !== '').join('\n');
+    ].filter(l => l !== null).filter((l, i, a) => l !== '' || a[i - 1] !== '').join('\n');
     $('f-msg').textContent = msg;
     $('f-wa').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
     $('f-out').classList.add('on');

@@ -34,20 +34,6 @@ h2{font-size:clamp(30px,4.4vw,46px);font-weight:800}
 .wa{width:20px;height:20px;flex:none}
 .lede{color:var(--mute);font-size:17px;max-width:62ch;margin:14px 0 0}
 
-/* Neon lettering: lime tube glow on headings, prices and key labels */
-@font-face{font-display:swap}
-h1,h2,h3{color:#f4ffe9;text-shadow:0 0 2px #fff,0 0 6px var(--lime2),0 0 14px var(--lime),0 0 28px var(--lime),0 0 48px color-mix(in srgb,var(--lime) 60%,transparent)}
-h1{animation:flick 6s infinite steps(1)}
-@keyframes flick{0%,100%{opacity:1}92%{opacity:1}93%{opacity:.55}94%{opacity:1}96%{opacity:.7}97%{opacity:1}}
-.brand span,.brand b{text-shadow:0 0 8px var(--lime)}
-.links a:hover{color:#f4ffe9;text-shadow:0 0 6px var(--lime2),0 0 14px var(--lime)}
-.prices dd,.est b,.step b{color:#f4ffe9;text-shadow:0 0 4px var(--lime2),0 0 12px var(--lime)}
-.time b,.facts dd{text-shadow:0 0 6px color-mix(in srgb,var(--lime) 70%,transparent)}
-.tag{box-shadow:0 0 10px var(--lime),0 0 22px color-mix(in srgb,var(--lime) 50%,transparent)}
-.btn.go{box-shadow:0 0 10px var(--lime),0 0 26px color-mix(in srgb,var(--lime) 55%,transparent)}
-.card.top{box-shadow:0 0 0 1px var(--lime),0 0 24px color-mix(in srgb,var(--lime) 30%,transparent)}
-.steps,.step{border-top-color:var(--lime);box-shadow:0 -6px 14px -8px var(--lime)}
-summary::after{text-shadow:0 0 8px var(--lime)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -150,11 +136,11 @@ summary::after{text-shadow:0 0 8px var(--lime)}
         <ul><li>Pre-wash</li><li>Contact wash</li><li>Interior wipe-down</li><li>Vacuum</li><li>Tyre cleaning</li><li>Tyre &amp; trim dressing</li><li>Spray-on wax</li></ul>
         <dl class="prices">
           <div><dt>Small car</dt><dd>RM150</dd></div>
-          <div><dt>Medium car</dt><dd>RM170</dd></div>
-          <div><dt>Large car</dt><dd>RM190</dd></div>
-          <div><dt>Extra large</dt><dd>RM210</dd></div>
+          <div><dt>Medium car</dt><dd>RM165</dd></div>
+          <div><dt>Large car</dt><dd>RM180</dd></div>
+          <div><dt>Extra large</dt><dd>RM195</dd></div>
         </dl>
-        <div class="time">Estimated time: <b>3–5 hours</b></div>
+        <div class="time">Estimated time: <b>5 hours</b></div>
         <a class="btn ghost" href="#book" data-pick="Package A">Book Package A</a>
       </article>
       <article class="card top">
@@ -191,7 +177,7 @@ summary::after{text-shadow:0 0 8px var(--lime)}
       <div class="step"><b>1</b><h3>Send a request</h3><p>Fill in the form below or message us on WhatsApp with your car and the service you want.</p></div>
       <div class="step"><b>2</b><h3>Get a quote</h3><p>We check your car’s size and condition, confirm the final price and lock in a date.</p></div>
       <div class="step"><b>3</b><h3>Drop off your car</h3><p>Bring it to our home-based workspace in Penampang. We’ll share the exact pin when we confirm.</p></div>
-      <div class="step"><b>4</b><h3>Drive away glossy</h3><p>Package A takes 3–5 hours, Package B 2–3 days. We walk you through the finish and aftercare.</p></div>
+      <div class="step"><b>4</b><h3>Drive away glossy</h3><p>Package A takes 5 hours, Package B 2–3 days. We walk you through the finish and aftercare.</p></div>
     </div>
   </div>
 </section>
@@ -292,7 +278,7 @@ details p{margin:0 0 18px;color:var(--mute);max-width:65ch}
       <details open><summary>What’s the difference between polish and ceramic coating?</summary><p>Polishing (in Package B) corrects the paint: it removes light swirls, spots and dullness. Ceramic coating protects it: a hard layer that keeps that corrected finish glossy and easy to clean. For the best result, a coating always goes on freshly polished paint.</p></details>
       <details><summary>How long does the ceramic coating last?</summary><p>Package B uses a 1-year ceramic coating. How well it holds up depends on how the car is washed and whether it’s parked outdoors, so we’ll give you care tips at pickup.</p></details>
       <details><summary>Which size is my car?</summary><p>Roughly: small for compacts like a Myvi or Axia, medium for sedans like a City or Vios, large for SUVs and MPVs, extra large for 7-seaters, pickups and 4x4s. Tell us your model and we’ll confirm.</p></details>
-      <details><summary>How long will my car be with you?</summary><p>Package A takes about 3–5 hours. Package B takes about 2–3 days because of decontamination, polishing and coating cure time.</p></details>
+      <details><summary>How long will my car be with you?</summary><p>Package A takes about 5 hours. Package B takes about 2–3 days because of decontamination, polishing and coating cure time.</p></details>
       <details><summary>Where are you located?</summary><p>We’re home-based in Penampang (Jalan Nosoob Hungab, Lorong Bulan, 88300) and serve customers around Kota Kinabalu. We send the exact pin when your slot is confirmed.</p></details>
       <details><summary>How do I care for my car after coating?</summary><p>Avoid washing for the first few days while the coating cures, use a pH-neutral shampoo, and skip automatic brush car washes. We’ll go through it with you at pickup.</p></details>
     </div>
@@ -353,8 +339,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
     document.querySelectorAll('#f-svc input').forEach(c => { if (c.value === a.dataset.pick) c.checked = true; });
     est();
   }));
-  const PRICE = { 'Package A': [[150,150],[170,170],[190,190],[210,210]], 'Package B': [[600,600],[700,700],[800,800],[900,900]] };
-  const TIME = { 'Package A': '3–5 hours', 'Package B': '2–3 days' };
+  const PRICE = { 'Package A': [[150,150],[165,165],[180,180],[195,195]], 'Package B': [[600,600],[700,700],[800,800],[900,900]] };
+  const TIME = { 'Package A': '5 hours', 'Package B': '2–3 days' };
   const pick = () => (document.querySelector('#f-svc input:checked') || {}).value;
   const range = () => { const p = pick(); if (!p) return ''; const r = PRICE[p][+$('f-size').value]; return r[0] === r[1] ? 'RM' + r[0] : 'RM' + r[0] + ' – RM' + r[1]; };
   function est() {

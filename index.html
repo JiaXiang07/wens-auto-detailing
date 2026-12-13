@@ -128,6 +128,7 @@ h2{font-size:clamp(30px,4.4vw,46px);font-weight:800}
 .addon ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
 .addon li{display:flex;gap:10px}
 .addon li::before{content:"";flex:none;width:8px;height:8px;margin-top:9px;border-radius:50%;background:var(--lime)}
+.addnote{font-size:14px;margin:14px 0 0!important;padding-left:12px;border-left:2px solid var(--lime)}
 .addp{margin:0;border-top:1px solid var(--line)}
 .addp .btn{margin-top:16px;width:100%}
 @media(max-width:900px){.addon{grid-template-columns:minmax(0,1fr)}.addart{display:none}}
@@ -173,10 +174,13 @@ h2{font-size:clamp(30px,4.4vw,46px);font-weight:800}
         <div class="head"><h3>Add-on: Full glass restoration</h3><span class="tag q">Windows</span></div>
         <p>Crystal-clear windows that shed rain. Add it to either package.</p>
         <ul><li>Full window watermark removal (glass polishing)</li><li>Full window coating, lasts up to 12 months</li></ul>
+        <p class="addnote">Heavy or long-standing watermarks take extra time to remove, so they may carry an additional charge. We’ll check your glass and confirm the final price with you before any work starts.</p>
       </div>
       <dl class="prices addp">
-        <div><dt>Compact / sedan</dt><dd>RM150</dd></div>
-        <div><dt>SUV / MPV / 4x4</dt><dd>RM200</dd></div>
+        <div><dt>Small car</dt><dd>RM250</dd></div>
+        <div><dt>Medium car</dt><dd>RM300</dd></div>
+        <div><dt>Large car</dt><dd>RM350</dd></div>
+        <div><dt>Extra large</dt><dd>RM400</dd></div>
         <a class="btn ghost" href="#book" data-addon="1">Add to my booking</a>
       </dl>
     </article>
@@ -382,7 +386,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
   const PRICE = { 'Package A': [[150,150],[165,165],[180,180],[195,195]], 'Package B': [[600,600],[700,700],[800,800],[900,900]] };
   const TIME = { 'Package A': '5 hours', 'Package B': '2–3 days' };
   const pick = () => (document.querySelector('#f-svc input:checked') || {}).value;
-  const glass = () => $('f-glass').checked ? (+$('f-size').value >= 2 ? 200 : 150) : 0;
+  const GLASS = [250, 300, 350, 400];
+  const glass = () => $('f-glass').checked ? GLASS[+$('f-size').value] : 0;
   const range = () => { const p = pick(); if (!p) return ''; const r = PRICE[p][+$('f-size').value]; return r[0] === r[1] ? 'RM' + r[0] : 'RM' + r[0] + ' – RM' + r[1]; };
   function est() {
     const p = pick(), el = $('f-est');
@@ -437,7 +442,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
       'Phone: ' + v('f-phone'),
       'Car: ' + v('f-car') + ' (' + $('f-size').selectedOptions[0].text + ')',
       'Package: ' + svc[0] + ' (est. ' + range() + ')',
-      glass() ? 'Add-on: Full glass restoration (est. RM' + glass() + ')' : null,
+      glass() ? 'Add-on: Full glass restoration (est. RM' + glass() + ', heavy watermarks may cost extra)' : null,
       glass() ? 'Estimated total: RM' + (PRICE[svc[0]][+$('f-size').value][0] + glass()) : null,
       'Date: ' + nice(v('f-date')),
       'Time: ' + v('f-time'),

@@ -235,6 +235,16 @@ fieldset{border:0;padding:0;margin:0}
 .out pre{white-space:pre-wrap;font:14px/1.55 Inter,system-ui,sans-serif;background:#0b0e0b;border-radius:10px;padding:14px;margin:10px 0 14px;max-height:260px;overflow:auto}
 .out .cta{margin-top:0}
 .side h2{margin-bottom:6px}
+.slots{margin-top:26px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--lime);border-radius:16px;padding:20px 22px}
+.slots strong{font:800 18px Montserrat,Arial,sans-serif}
+.slots dl{margin:12px 0 0;border-top:1px solid var(--line)}
+.slots dl div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.slots dt{color:var(--mute)}
+.slots dd{margin:0;font-weight:700;white-space:nowrap}
+.side .slots ul{margin:14px 0 0;padding-left:20px;list-style:disc;display:block}
+.side .slots li{display:list-item;margin:6px 0;color:var(--ink)}
+.slots li::marker{color:var(--lime)}
+.slots p{margin:14px 0 0;font-weight:700;color:var(--lime2)}
 .side ul{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}
 .side li{display:flex;gap:12px;align-items:flex-start}
 .side li svg{flex:none;width:22px;height:22px;color:var(--lime);margin-top:2px}
@@ -251,6 +261,20 @@ fieldset{border:0;padding:0;margin:0}
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M5 12l4 4 10-10"/></svg><span>Clear quote before any work starts</span></li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M5 12l4 4 10-10"/></svg><span>Prefer to talk? Call <a href="tel:+60103815949" style="white-space:nowrap">010-381 5949</a></span></li>
       </ul>
+      <div class="slots">
+        <strong>Booking info</strong>
+        <dl>
+          <div><dt>Morning slot</dt><dd>8:00am – 1:00pm</dd></div>
+          <div><dt>Afternoon slot</dt><dd>1:30pm – 6:30pm</dd></div>
+        </dl>
+        <ul>
+          <li>Maximum 2 cars per day.</li>
+          <li>Advance booking is recommended.</li>
+          <li>Appointment slots are subject to availability.</li>
+          <li>Collection time may vary depending on the vehicle’s condition and the service required.</li>
+        </ul>
+        <p>Thank you for choosing us!</p>
+      </div>
     </div>
     <form id="bf" novalidate>
       <div class="row">
@@ -277,7 +301,7 @@ fieldset{border:0;padding:0;margin:0}
       <div class="row">
         <div><label for="f-date">Preferred date</label><input id="f-date" type="date" required></div>
         <div><label for="f-time">Preferred time</label>
-          <select id="f-time"><option>Morning (9am – 12pm)</option><option>Afternoon (12pm – 3pm)</option></select></div>
+          <select id="f-time"><option>Morning slot (8:00am – 1:00pm)</option><option>Afternoon slot (1:30pm – 6:30pm)</option></select></div>
       </div>
       <div><label for="f-note">Anything we should know? <small>(optional)</small></label><textarea id="f-note" placeholder="Paint condition, stains, pet hair, scratches you want checked…"></textarea></div>
       <label class="agree" for="f-agree"><input type="checkbox" id="f-agree"><span>I have read and agree to the <a href="terms.html" target="_blank">Terms and Conditions</a>, including the 24-hour cancellation notice.</span></label>

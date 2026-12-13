@@ -173,14 +173,15 @@ h2{font-size:clamp(30px,4.4vw,46px);font-weight:800}
       <div class="addbody">
         <div class="head"><h3>Add-on: Full glass restoration</h3><span class="tag q">Windows</span></div>
         <p>Crystal-clear windows that shed rain. Add it to either package.</p>
-        <ul><li>Full window watermark removal (glass polishing)</li><li>Full window coating, lasts up to 12 months</li></ul>
+        <ul><li>Full window watermark removal (glass polishing)</li><li>Full window coating, lasts up to 12 months</li><li>Got a sunroof? We’ll restore and coat it too for just RM50 more</li></ul>
         <p class="addnote">Heavy or long-standing watermarks take extra time to remove, so they may carry an additional charge. We’ll check your glass and confirm the final price with you before any work starts.</p>
       </div>
       <dl class="prices addp">
-        <div><dt>Small car</dt><dd>RM250</dd></div>
-        <div><dt>Medium car</dt><dd>RM300</dd></div>
-        <div><dt>Large car</dt><dd>RM350</dd></div>
-        <div><dt>Extra large</dt><dd>RM400</dd></div>
+        <div><dt>Small car</dt><dd>RM200</dd></div>
+        <div><dt>Medium car</dt><dd>RM250</dd></div>
+        <div><dt>Large car</dt><dd>RM300</dd></div>
+        <div><dt>Extra large</dt><dd>RM350</dd></div>
+        <div><dt>With sunroof</dt><dd>+RM50</dd></div>
         <a class="btn ghost" href="#book" data-addon="1">Add to my booking</a>
       </dl>
     </article>
@@ -224,6 +225,7 @@ fieldset{border:0;padding:0;margin:0}
 .chip input{width:18px;height:18px;min-height:0;accent-color:var(--lime);margin:0}
 .chip input{appearance:none;-webkit-appearance:none;width:20px;height:20px;border-radius:50%;border:2px solid #7d877a;background:transparent;display:grid;place-items:center;cursor:pointer}
 .chip input:checked{border-color:var(--lime);background:radial-gradient(circle,var(--lime) 0 4.5px,transparent 5.5px)}
+.chip[hidden]{display:none}
 .chip:has(input:checked){border-color:var(--lime);background:color-mix(in srgb,var(--lime) 14%,transparent)}
 .est{margin:12px 0 0;color:var(--mute)}.est b{color:var(--lime2);font:800 20px Montserrat,Arial,sans-serif;white-space:nowrap}
 .agree{display:flex;gap:12px;align-items:flex-start;font-weight:500;font-size:15px;cursor:pointer}.agree input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px;accent-color:var(--lime)}.agree a{color:var(--lime2)}
@@ -269,7 +271,7 @@ fieldset{border:0;padding:0;margin:0}
       </fieldset>
       <fieldset>
         <legend>Add-ons <small style="color:var(--mute);font-weight:400">(optional)</small></legend>
-        <div class="chips"><label class="chip"><input type="checkbox" class="round" id="f-glass">Full glass restoration</label></div>
+        <div class="chips"><label class="chip"><input type="checkbox" class="round" id="f-glass">Full glass restoration</label><label class="chip" id="f-sunwrap" hidden><input type="checkbox" class="round" id="f-sun">My car has a sunroof (+RM50)</label></div>
         <p class="est" id="f-est">Pick a package to see the estimate.</p>
       </fieldset>
       <div class="row">
@@ -386,12 +388,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
   const PRICE = { 'Package A': [[150,150],[170,170],[190,190],[210,210]], 'Package B': [[600,600],[700,700],[800,800],[900,900]] };
   const TIME = { 'Package A': '5–6 hours', 'Package B': '2–3 days' };
   const pick = () => (document.querySelector('#f-svc input:checked') || {}).value;
-  const GLASS = [250, 300, 350, 400];
-  const glass = () => $('f-glass').checked ? GLASS[+$('f-size').value] : 0;
+  const GLASS = [200, 250, 300, 350];
+  const glass = () => $('f-glass').checked ? GLASS[+$('f-size').value] + ($('f-sun').checked ? 50 : 0) : 0;
   const range = () => { const p = pick(); if (!p) return ''; const r = PRICE[p][+$('f-size').value]; return r[0] === r[1] ? 'RM' + r[0] : 'RM' + r[0] + ' – RM' + r[1]; };
   function est() {
     const p = pick(), el = $('f-est');
+    $('f-sunwrap').hidden = !$('f-glass').checked;
     if (!p) { el.textContent = 'Pick a package to see the estimate.'; return; }
+    $('f-sunwrap').hidden = !$('f-glass').checked;
+    if (!$('f-glass').checked) $('f-sun').checked = false;
     const base = PRICE[p][+$('f-size').value][0], g = glass();
     el.innerHTML = 'Estimate: <b></b> · about ' + TIME[p];
     el.querySelector('b').textContent = 'RM' + (base + g);
@@ -442,7 +447,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
       'Phone: ' + v('f-phone'),
       'Car: ' + v('f-car') + ' (' + $('f-size').selectedOptions[0].text + ')',
       'Package: ' + svc[0] + ' (est. ' + range() + ')',
-      glass() ? 'Add-on: Full glass restoration (est. RM' + glass() + ', heavy watermarks may cost extra)' : null,
+      glass() ? 'Add-on: Full glass restoration' + ($('f-sun').checked ? ' incl. sunroof' : '') + ' (est. RM' + glass() + ', heavy watermarks may cost extra)' : null,
       glass() ? 'Estimated total: RM' + (PRICE[svc[0]][+$('f-size').value][0] + glass()) : null,
       'Date: ' + nice(v('f-date')),
       'Time: ' + v('f-time'),

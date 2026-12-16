@@ -147,9 +147,9 @@ h2{font-size:clamp(30px,4.4vw,46px);font-weight:800}
         <ul><li>Pre-wash</li><li>Contact wash</li><li>Interior wipe-down</li><li>Vacuum</li><li>Tyre cleaning</li><li>Tyre &amp; trim dressing</li><li>Spray-on wax</li></ul>
         <dl class="prices">
           <div><dt>Small car</dt><dd>RM150</dd></div>
-          <div><dt>Medium car</dt><dd>RM170</dd></div>
-          <div><dt>Large car</dt><dd>RM190</dd></div>
-          <div><dt>Extra large</dt><dd>RM210</dd></div>
+          <div><dt>Medium car</dt><dd>RM160</dd></div>
+          <div><dt>Large car</dt><dd>RM170</dd></div>
+          <div><dt>Extra large</dt><dd>RM180</dd></div>
         </dl>
         <div class="time">Estimated time: <b>5–6 hours</b></div>
         <a class="btn ghost" href="#book" data-pick="Package A">Book Package A</a>
@@ -327,6 +327,11 @@ summary{cursor:pointer;list-style:none;padding:18px 36px 18px 0;font:700 18px Mo
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";position:absolute;right:4px;top:14px;font-size:26px;color:var(--lime)}
 details[open] summary::after{content:"–"}
+.sizes{display:grid;gap:0;margin:0 0 14px;border-top:1px solid var(--line)}
+.sizes div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.sizes b{font-weight:700}
+.sizes span{color:var(--mute)}
+@media(max-width:480px){.sizes div{grid-template-columns:minmax(0,1fr);gap:2px}}
 details p{margin:0 0 18px;color:var(--mute);max-width:65ch}
 @media(max-width:820px){.faq{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -336,7 +341,14 @@ details p{margin:0 0 18px;color:var(--mute);max-width:65ch}
     <div>
       <details open><summary>What’s the difference between polish and ceramic coating?</summary><p>Polishing (in Package B) corrects the paint: it removes light swirls, spots and dullness. Ceramic coating protects it: a hard layer that keeps that corrected finish glossy and easy to clean. For the best result, a coating always goes on freshly polished paint.</p></details>
       <details><summary>How long does the ceramic coating last?</summary><p>Package B uses a 1-year ceramic coating. How well it holds up depends on how the car is washed and whether it’s parked outdoors, so we’ll give you care tips at pickup.</p></details>
-      <details><summary>Which size is my car?</summary><p>Roughly: small for compacts like a Myvi or Axia, medium for sedans like a City or Vios, large for SUVs and MPVs, extra large for 7-seaters, pickups and 4x4s. Tell us your model and we’ll confirm.</p></details>
+      <details><summary>Which size is my car?</summary>
+        <div class="sizes">
+          <div><b>Small car</b><span>Perodua Axia, Myvi, Bezza · Proton Saga, Iriz · Honda&nbsp;Jazz · Toyota&nbsp;Yaris · Kia&nbsp;Picanto</span></div>
+          <div><b>Medium car</b><span>Honda City, Civic, HR‑V · Toyota Vios, Corolla · Proton Persona, X50 · Perodua Ativa · Mazda&nbsp;3</span></div>
+          <div><b>Large car</b><span>Honda CR‑V, Accord · Toyota Camry, Corolla&nbsp;Cross · Proton&nbsp;X70 · Mazda CX‑5 · Nissan&nbsp;X‑Trail</span></div>
+          <div><b>Extra large</b><span>Perodua Aruz, Alza · Toyota Innova, Fortuner, Hilux, Alphard, Vellfire · Proton&nbsp;X90 · Ford&nbsp;Ranger · Isuzu&nbsp;D‑Max · Mitsubishi&nbsp;Triton</span></div>
+        </div>
+        <p>This is a rough guide. Not sure where your car fits? Send us the model and we’ll confirm the size and price.</p></details>
       <details><summary>How long will my car be with you?</summary><p>Package A takes about 5–6 hours. Package B takes about 2–3 days because of decontamination, polishing and coating cure time.</p></details>
       <details><summary>Where are you located?</summary><p>We’re home-based in Penampang (Jalan Nosoob Hungab, Lorong Bulan, 88300) and serve customers around Kota Kinabalu. We send the exact pin when your slot is confirmed.</p></details>
       <details><summary>How do I care for my car after coating?</summary><p>Avoid washing for the first few days while the coating cures, use a pH-neutral shampoo, and skip automatic brush car washes. We’ll go through it with you at pickup.</p></details>
@@ -409,7 +421,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
     est();
   }));
   document.querySelectorAll('[data-addon]').forEach(a => a.addEventListener('click', () => { $('f-glass').checked = true; est(); }));
-  const PRICE = { 'Package A': [[150,150],[170,170],[190,190],[210,210]], 'Package B': [[600,600],[700,700],[800,800],[900,900]] };
+  const PRICE = { 'Package A': [[150,150],[160,160],[170,170],[180,180]], 'Package B': [[600,600],[700,700],[800,800],[900,900]] };
   const TIME = { 'Package A': '5–6 hours', 'Package B': '2–3 days' };
   const pick = () => (document.querySelector('#f-svc input:checked') || {}).value;
   const GLASS = [200, 250, 300, 350];
